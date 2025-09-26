@@ -1,0 +1,14 @@
+h1{
+    font-family: sans-serif;
+
+}
+
+header{
+  background: linear-gradient(
+    to bottom,
+    red 33.3%,    /* franja roja superior */
+    yellow 33.3% 66.6%, /* franja amarilla central */
+    red 66.6%     /* franja roja inferior */
+  );
+  border: 1px solid black; /* opcional */
+}
