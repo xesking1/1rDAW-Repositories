@@ -12,3 +12,23 @@ header{
   );
   border: 1px solid black; /* opcional */
 }
+
+table {
+  background: linear-gradient(
+    to right,
+    rgba(48, 48, 157, 0.5) 33.3%,   /* franja azul */
+    rgba(255, 255, 255, 0.5) 33.3% 66.6%, /* franja blanca */
+    rgba(255, 0, 0, 0.5) 66.6%      /* franja roja */
+  );
+    border-collapse: collapse;
+    text-align: center;
+    width: 50vw;
+    height: 20vh;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 5px 10px;
+}
+
+
