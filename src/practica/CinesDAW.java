@@ -91,6 +91,7 @@ public class CinesDAW {
                // Demana la fila de la butaca
                System.out.print("Introdueix la fila (1-5): ");
                int fila = sc.nextInt();
+               sc.nextLine(); // Reset buffer
                if (comprovarCancelacio(fila)) return;
 
                // I el nombre de la butaca
@@ -155,7 +156,6 @@ public class CinesDAW {
             return false;
         }
     }
-
 
     // Retorna l'string del menú
     static String textMenu() {
