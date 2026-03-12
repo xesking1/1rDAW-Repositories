@@ -1,30 +1,37 @@
 package classesObjectes.PairProgramming;
 
 public class Gremi {
-    private Guerrer[] guerrers = new Guerrer[3];
-    private Mag[] mags = new Mag[3];
-    private Arquer[] arquers = new Arquer[3];
+    Guerrer guerrer;
+    Mag mag;
+    Arquer arquer;
 
-    private static int integrantsEquip = 0;
-
-    public void afegirGuerrer(Guerrer g) {
-        if (integrantsEquip < 3) {
-            guerrers[integrantsEquip] = g;
-            integrantsEquip++;
-        }
+    public Gremi(Guerrer guerrer, Mag mag, Arquer arquer) {
+        this.guerrer = guerrer;
+        this.mag = mag;
+        this.arquer = arquer;
     }
 
-    public void afegirMag(Mag m) {
-        if (integrantsEquip < 3) {
-            mags[integrantsEquip] = m;
-            integrantsEquip++;
-        }
+    public Guerrer getGuerrer() {
+        return guerrer;
     }
 
-    public void afegirArquer(Arquer a) {
-        if (integrantsEquip < 3) {
-            arquers[integrantsEquip] = a;
-            integrantsEquip++;
-        }
+    public void setGuerrer(Guerrer guerrer) {
+        this.guerrer = guerrer;
+    }
+
+    public Mag getMag() {
+        return mag;
+    }
+
+    public void setMag(Mag mag) {
+        this.mag = mag;
+    }
+
+    public Arquer getArquer() {
+        return arquer;
+    }
+
+    public void setArquer(Arquer arquer) {
+        this.arquer = arquer;
     }
 }

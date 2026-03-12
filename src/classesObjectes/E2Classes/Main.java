@@ -1,7 +1,11 @@
 package classesObjectes.E2Classes;
 
+import classesObjectes.E2Classes.dades.Estudiant;
+
+import java.beans.PropertyEditorSupport;
+
 public class Main {
-    void main(){
+    void main() {
         System.out.println("#1");
         Rectangle r1 = new Rectangle(5, 10);
         Rectangle r2 = new Rectangle(10.5, 25.7);
@@ -18,10 +22,14 @@ public class Main {
 
         System.out.println("#3");
         Ticket.mostrarTotalVendes();
-
+        Ticket pepa = new Ticket("Pepa");
+        Ticket jordi = new Ticket("Jordi");
+        Ticket marta = new Ticket("Marta");
+        Ticket.mostrarTotalVendes();
 
         System.out.println("#4");
-
+        Estudiant val = new Estudiant("pep", 6.5);
+        System.out.println((val.aprova()) ? "Ha aprovat" : "No ha aprovat");
 
     }
 }
