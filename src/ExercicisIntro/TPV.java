@@ -1,10 +1,11 @@
-import javax.sound.midi.SysexMessage;
+package ExercicisIntro;
+
 import java.util.Scanner;
 
 public class TPV {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("--TPV--");
+        System.out.print("--ExercicisIntro.TPV--");
         boolean cont = false;
         int c = 1; // num client
         double resum = 0; // resum del dia

@@ -3,6 +3,7 @@ package classesObjectes.PairProgramming_Herencia;
 import classesObjectes.PairProgramming_Herencia.Personatges.Arquer;
 import classesObjectes.PairProgramming_Herencia.Personatges.Guerrer;
 import classesObjectes.PairProgramming_Herencia.Personatges.Mag;
+import classesObjectes.PairProgramming_Herencia.Personatges.Personatge;
 
 public class MainArena {
     void main() throws InterruptedException {
@@ -39,7 +40,6 @@ public class MainArena {
 
         // Combat
         combat(equipBlau, equipVermell);
-
     }
 
     private static void combat(Gremi equipBlau, Gremi equipVermell) throws InterruptedException {

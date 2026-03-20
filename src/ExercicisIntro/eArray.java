@@ -1,3 +1,5 @@
+package ExercicisIntro;
+
 public class eArray {
     public static void main (String[] args) {
         /*double[] preus = new double[100];

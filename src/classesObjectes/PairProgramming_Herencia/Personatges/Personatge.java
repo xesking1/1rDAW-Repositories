@@ -3,7 +3,7 @@ package classesObjectes.PairProgramming_Herencia.Personatges;
 import classesObjectes.PairProgramming_Herencia.Arma;
 import classesObjectes.PairProgramming_Herencia.Armadura;
 
-public class Personatge {
+public abstract class Personatge {
     protected int id;
     protected String nom;
     protected int vida;

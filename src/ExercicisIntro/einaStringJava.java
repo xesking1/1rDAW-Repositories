@@ -1,4 +1,5 @@
-import java.lang.reflect.Array;
+package ExercicisIntro;
+
 import java.util.Arrays;
 
 public class einaStringJava {

@@ -1,6 +1,4 @@
-package classesObjectes;
-
-import java.awt.image.BandCombineOp;
+package classesObjectes.Intro;
 
 public class CompteBancari {
     String dni;

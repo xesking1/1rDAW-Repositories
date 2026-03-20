@@ -1,3 +1,5 @@
+package ExercicisIntro;
+
 import java.util.Arrays;
 
 public class pintor {

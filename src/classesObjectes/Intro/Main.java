@@ -1,4 +1,4 @@
-package classesObjectes;
+package classesObjectes.Intro;
 
 public class Main {
     void main(String[] args) {
