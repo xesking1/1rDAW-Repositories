@@ -1,5 +1,7 @@
 package classesObjectes.EInstitut.direccio;
 
-public class CapEstudis {
+import classesObjectes.EInstitut.Treballador;
+
+public class CapEstudis extends Treballador {
 
 }

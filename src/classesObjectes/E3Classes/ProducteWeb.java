@@ -27,10 +27,10 @@ public class ProducteWeb {
 
     public void mostrarFitxa() {
         System.out.println(
-                "Referència producte: " + this.referencia +
-                "Nom:" + this.nom +
-                "Preu: " + this.preu +
-                "Estoc: " +  this.estoc
+                "Referència producte: " + this.referencia + "\n" +
+                "Nom: " + this.nom + "\n" +
+                "Preu: " + this.preu + "€\n" +
+                "Estoc: " +  this.estoc + "\n"
         );
     }
 }

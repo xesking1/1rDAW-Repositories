@@ -1,4 +1,8 @@
 package classesObjectes.EInstitut.professorat;
 
-public class Tutor {
+import classesObjectes.E3Classes.ProducteWeb;
+import classesObjectes.EInstitut.ExtraSalari;
+
+public class Tutor extends Professor implements ExtraSalari {
+
 }

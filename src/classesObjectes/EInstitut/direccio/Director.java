@@ -1,4 +1,6 @@
 package classesObjectes.EInstitut.direccio;
 
-public class Director {
+import classesObjectes.EInstitut.Treballador;
+
+public class Director extends Treballador {
 }

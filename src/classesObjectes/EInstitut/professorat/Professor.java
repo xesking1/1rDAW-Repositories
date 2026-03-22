@@ -1,4 +1,7 @@
 package classesObjectes.EInstitut.professorat;
 
-public class Professor {
+import classesObjectes.EInstitut.Treballador;
+
+public class Professor extends Treballador {
+    
 }

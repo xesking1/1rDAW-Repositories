@@ -29,6 +29,19 @@ public class Main {
         System.out.println("\n#3");
         Post.mostrarEstadistiques();
 
-        // Ex4 -Client
+        // Ex4 - Client / Comanda
+        Client pep = new Client("Pep E.", "pepe@gmail.com");
+
+        Comanda c1 = new Comanda(100, 23, pep);
+
+        System.out.println("\n#4");
+        c1.imprimirRebut();
+
+        // Ex5 - ConfiguracioBD
+        System.out.println("\n#5");
+        System.out.println("Connectant a " + ConfiguracioBD.HOST + ":" + ConfiguracioBD.PORT + " amb l'usuari " + ConfiguracioBD.USUARI);
+        // ConfiguracioBD.PORT = 22;
+        // El compilador diu: java: cannot assign a value to static final variable PORT
+        // Dona error perquè l'atribut és final, és a dir, que una vegada inicialitzat no canvia
     }
 }
