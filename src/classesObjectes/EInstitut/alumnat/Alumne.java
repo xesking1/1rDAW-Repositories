@@ -3,16 +3,34 @@ package classesObjectes.EInstitut.alumnat;
 import classesObjectes.EInstitut.Persona;
 import classesObjectes.EInstitut.alumnat.estructura.Curs;
 import classesObjectes.EInstitut.alumnat.estructura.Grup;
+import classesObjectes.EInstitut.organitzacio.Assignatura;
+
+import java.time.LocalDate;
 
 public class Alumne extends Persona {
+    int numAlumne;
     Curs curs;
     Grup grup;
-    float[] notesAvaluacio;
+    Assignatura assignatures;
+    Examen examens;
+    Avaluacio avaluacions;
 
-    public Alumne(Curs curs, Grup grup, float[] notesAvaluacio) {
+    public Alumne(String nom, String dni, LocalDate dataNaixement, int numAlumne, Curs curs, Grup grup, Assignatura assignatures, Examen examens, Avaluacio avaluacions) {
+        super(nom, dni, dataNaixement);
+        this.numAlumne = numAlumne;
         this.curs = curs;
         this.grup = grup;
-        this.notesAvaluacio = notesAvaluacio;
+        this.assignatures = assignatures;
+        this.examens = examens;
+        this.avaluacions = avaluacions;
+    }
+
+    public int getNumAlumne() {
+        return numAlumne;
+    }
+
+    public void setNumAlumne(int numAlumne) {
+        this.numAlumne = numAlumne;
     }
 
     public Curs getCurs() {
@@ -31,11 +49,27 @@ public class Alumne extends Persona {
         this.grup = grup;
     }
 
-    public float[] getNotesAvaluacio() {
-        return notesAvaluacio;
+    public Assignatura getAssignatures() {
+        return assignatures;
     }
 
-    public void setNotesAvaluacio(float[] notesAvaluacio) {
-        this.notesAvaluacio = notesAvaluacio;
+    public void setAssignatures(Assignatura assignatures) {
+        this.assignatures = assignatures;
+    }
+
+    public Examen getExamens() {
+        return examens;
+    }
+
+    public void setExamens(Examen examens) {
+        this.examens = examens;
+    }
+
+    public Avaluacio getAvaluacions() {
+        return avaluacions;
+    }
+
+    public void setAvaluacions(Avaluacio avaluacions) {
+        this.avaluacions = avaluacions;
     }
 }

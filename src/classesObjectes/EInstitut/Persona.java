@@ -3,14 +3,16 @@ package classesObjectes.EInstitut;
 import java.time.LocalDate;
 
 public abstract class Persona {
-    String nom;
-    String dni;
-    LocalDate dataNaixement;
+    protected String nom;
+    protected String dni;
+    protected LocalDate dataNaixement;
+    protected Institut institut;
 
-    public Persona(String nom, String dni, LocalDate dataNaixement) {
+    public Persona(String nom, String dni, LocalDate dataNaixement, Institut institut) {
         this.nom = nom;
         this.dni = dni;
         this.dataNaixement = dataNaixement;
+        this.institut = institut;
     }
 
     public String getNom() {
