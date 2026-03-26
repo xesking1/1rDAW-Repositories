@@ -1,5 +1,6 @@
 package classesObjectes.EInstitut.alumnat;
 
+import classesObjectes.EInstitut.Institut;
 import classesObjectes.EInstitut.Persona;
 import classesObjectes.EInstitut.alumnat.estructura.Curs;
 import classesObjectes.EInstitut.alumnat.estructura.Grup;
@@ -15,8 +16,8 @@ public class Alumne extends Persona {
     Examen examens;
     Avaluacio avaluacions;
 
-    public Alumne(String nom, String dni, LocalDate dataNaixement, int numAlumne, Curs curs, Grup grup, Assignatura assignatures, Examen examens, Avaluacio avaluacions) {
-        super(nom, dni, dataNaixement);
+    public Alumne(String nom, String dni, LocalDate dataNaixement, Institut institut, int numAlumne, Curs curs, Grup grup, Assignatura assignatures, Examen examens, Avaluacio avaluacions) {
+        super(nom, dni, dataNaixement, institut);
         this.numAlumne = numAlumne;
         this.curs = curs;
         this.grup = grup;
