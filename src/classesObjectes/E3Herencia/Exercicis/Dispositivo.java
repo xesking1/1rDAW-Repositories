@@ -1,4 +1,4 @@
-package classesObjectes.E3Herencia.Ex1_2;
+package classesObjectes.E3Herencia.Exercicis;
 
 public interface Dispositivo {
     int VOLTAJE_ESTANDAR = 220;
@@ -8,5 +8,9 @@ public interface Dispositivo {
 
     default void reiniciar() {
         System.out.println("Reiniciant el dispositiu... Si us plau, esperi");
+    }
+
+    static void mostrarNormativa() {
+        System.out.println("Tots els dispositius han de complir la normativa CE");
     }
 }

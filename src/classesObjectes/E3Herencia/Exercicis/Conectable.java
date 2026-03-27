@@ -1,4 +1,4 @@
-package classesObjectes.E3Herencia.Ex1_2;
+package classesObjectes.E3Herencia.Exercicis;
 
 public interface Conectable {
     void conectarWifi();
