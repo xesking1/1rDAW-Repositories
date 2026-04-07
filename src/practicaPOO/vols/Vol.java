@@ -2,7 +2,7 @@ package practicaPOO.vols;
 
 import java.time.LocalDate;
 
-public class Vol {
+public abstract class Vol {
     int codi;
     String origen;
     String desti;
