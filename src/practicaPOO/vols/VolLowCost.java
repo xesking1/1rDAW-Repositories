@@ -1,6 +1,6 @@
 package practicaPOO.vols;
 
-public class VolExpress extends Vol{
+public class VolLowCost extends Vol{
     // Low cost
 
     // Seient aleatori
