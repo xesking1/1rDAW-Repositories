@@ -9,4 +9,9 @@ public abstract class Vol {
     LocalDate data;
     int capacitatMaxima;
     float preuBase;
+
+    @Override
+    public String toString() {
+        return "";
+    }
 }
