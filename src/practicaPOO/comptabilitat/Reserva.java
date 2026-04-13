@@ -1,4 +1,7 @@
 package practicaPOO.comptabilitat;
 
-public class Reserva {
+import practicaPOO.interficies.Cobrament;
+
+public class Reserva implements Cobrament {
+
 }

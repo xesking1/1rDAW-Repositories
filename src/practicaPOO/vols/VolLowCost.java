@@ -1,7 +1,11 @@
 package practicaPOO.vols;
 
+import java.time.LocalDate;
+
 public class VolLowCost extends Vol{
-    // Low cost
+    public VolLowCost(int codi, String origen, String desti, LocalDate data, int capacitatMaxima, float preuBase) {
+        super(codi, origen, desti, data, capacitatMaxima, preuBase);
+    }
 
     // Seient aleatori
 

@@ -1,4 +1,4 @@
-package practicaPOO;
+package practicaPOO.interficies;
 
 public interface Accions {
     // Metodes afegir, reservar, cancelar, etc

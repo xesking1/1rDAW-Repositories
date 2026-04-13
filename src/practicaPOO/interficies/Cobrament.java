@@ -1,4 +1,4 @@
-package practicaPOO;
+package practicaPOO.interficies;
 
 public interface Cobrament {
     default float calcularPreuFinal() {

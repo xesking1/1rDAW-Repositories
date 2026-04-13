@@ -1,8 +1,7 @@
-package practicaPOO;
+package practicaPOO.interficies;
 
 import practicaPOO.vols.Vol;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface AccionsGestor {
