@@ -1,5 +1,7 @@
 package practicaPOO.vols;
 
+import practicaPOO.interficies.Cobrament;
+
 import java.time.LocalDate;
 
 public abstract class Vol {
