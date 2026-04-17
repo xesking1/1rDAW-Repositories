@@ -1,4 +1,4 @@
-package classesObjectes.EComplets.Ex1;
+package classesObjectes.ExComplets.Ex1;
 
 public class AgentMobilitat extends Efectiu {
     public AgentMobilitat(int codiEmpleat, String nom, String baseOperativa) {

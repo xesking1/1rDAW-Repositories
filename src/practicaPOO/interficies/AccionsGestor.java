@@ -3,10 +3,9 @@ package practicaPOO.interficies;
 import practicaPOO.vols.Vol;
 
 public interface AccionsGestor {
-    // Metodes afegir, reservar, cancelar, etc
-    void crearVol();
+    void crearVol(); // crear un vol per afegir-lo
 
-    void afegirVol(Vol vol);
+    void afegirVol(Vol vol); // afegir el vol un pic creat
 
     void generadorDades(); // generar vols i usuaris aleatoris
 

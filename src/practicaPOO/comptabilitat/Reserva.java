@@ -11,15 +11,18 @@ public class Reserva implements Cobrament {
     private int maletes;
     private double preuFinal;
     private EstatReserva estat; // Saber si està confirmada o cancelada
+    private int numSeient; // Guardem el seient (0 si és LowCost)
 
-    // Modifiquem el constructor per rebre el preu i l'estat
-    public Reserva(Usuari usuari, Vol vol, int maletes, double preuFinal, EstatReserva estat) {
+    public Reserva(Usuari usuari, Vol vol, int maletes, double preuFinal, EstatReserva estat, int numSeient) {
         this.usuari = usuari;
         this.vol = vol;
         this.maletes = maletes;
         this.preuFinal = preuFinal;
         this.estat = estat;
+        this.numSeient = numSeient;
     }
+
+    public int getNumSeient() { return numSeient; }
 
     @Override
     public String toString() {
@@ -32,11 +35,8 @@ public class Reserva implements Cobrament {
 
     @Override
     public double calcularPreuFinal() {
-        // Ara simplement retornem el preu que ja hem calculat al Gestor
         return this.preuFinal;
     }
-
-    // GETTERS I SETTERS (Molt importants pel Gestor)
 
     public EstatReserva getEstat() {
         return estat;

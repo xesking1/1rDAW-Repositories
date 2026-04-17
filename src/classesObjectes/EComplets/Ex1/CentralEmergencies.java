@@ -1,7 +1,7 @@
-package classesObjectes.EComplets.Ex1;
+package classesObjectes.ExComplets.Ex1;
 
-import classesObjectes.EComplets.Ex1.Interficies.ConductorVehicle;
-import classesObjectes.EComplets.Ex1.Interficies.PrimersAuxilis;
+import classesObjectes.ExComplets.Ex1.Interficies.ConductorVehicle;
+import classesObjectes.ExComplets.Ex1.Interficies.PrimersAuxilis;
 
 import java.util.ArrayList;
 import java.util.List;

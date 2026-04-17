@@ -1,4 +1,4 @@
-package classesObjectes.EComplets.Ex1;
+package classesObjectes.ExComplets.Ex1;
 
 public class Bombers extends Efectiu {
     public Bombers(int codiEmpleat, String nom, String baseOperativa) {
