@@ -109,7 +109,7 @@ public class GestorIberia implements AccionsGestor {
             this.afegirVol(nouVol); // Aquí és on entra a la llista
             System.out.println("Sistema: Vol guardat correctament.");
         } else {
-            System.out.println("Sistema: Operació cancel·lada. L'objecte ha estat descartat.\n");
+            System.out.println("Sistema: Operació cancel·lada. El vol ha estat descartat.\n");
             Vol.restaurarContador(); // Decrementa el contador
             // El vol es perd si no es fa el .add()
         }
