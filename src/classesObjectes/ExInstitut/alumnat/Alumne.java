@@ -5,6 +5,8 @@ import classesObjectes.EInstitut.Persona;
 import classesObjectes.EInstitut.alumnat.estructura.Curs;
 import classesObjectes.EInstitut.alumnat.estructura.Grup;
 import classesObjectes.EInstitut.organitzacio.Assignatura;
+import classesObjectes.ExInstitut.alumnat.Avaluacio;
+import classesObjectes.ExInstitut.alumnat.Examen;
 
 import java.time.LocalDate;
 

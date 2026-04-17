@@ -1,30 +1,60 @@
 package practicaPOO.comptabilitat;
 
+import practicaPOO.enums.EstatReserva;
 import practicaPOO.interficies.Cobrament;
 import practicaPOO.usuaris.Usuari;
 import practicaPOO.vols.Vol;
-import practicaPOO.vols.VolLowCost;
-import practicaPOO.vols.VolRegular;
 
 public class Reserva implements Cobrament {
-    final double PREU_VOL = 50;
-    final double TARIFA_REGULAR = 50;
-    final double PREU_MALETA = 30;
-
-    private Vol vol;
     private Usuari usuari;
+    private Vol vol;
     private int maletes;
+    private double preuFinal;
+    private EstatReserva estat; // Saber si està confirmada o cancelada
 
+    // Modifiquem el constructor per rebre el preu i l'estat
+    public Reserva(Usuari usuari, Vol vol, int maletes, double preuFinal, EstatReserva estat) {
+        this.usuari = usuari;
+        this.vol = vol;
+        this.maletes = maletes;
+        this.preuFinal = preuFinal;
+        this.estat = estat;
+    }
 
+    @Override
+    public String toString() {
+        return "RESERVA [" + this.estat + "]\n" +
+                "  Pasatger: " + this.usuari.getNom() + " (" + this.usuari.getDni() + ")\n" +
+                "  Vol: " + this.vol.getOrigen() + " -> " + this.vol.getDesti() + " | Data: " + this.vol.getData() + "\n" +
+                "  Detalls: " + this.maletes + " maletes | Import total: " + this.preuFinal + "€\n" +
+                "----------------------------------------------";
+    }
 
     @Override
     public double calcularPreuFinal() {
-        if (vol instanceof VolRegular) {
-            return PREU_VOL + TARIFA_REGULAR;
-        } else if (vol instanceof VolLowCost) {
-            return PREU_VOL + PREU_MALETA * maletes;
-        } else {
-            return 0;
-        }
+        // Ara simplement retornem el preu que ja hem calculat al Gestor
+        return this.preuFinal;
+    }
+
+    // GETTERS I SETTERS (Molt importants pel Gestor)
+
+    public EstatReserva getEstat() {
+        return estat;
+    }
+
+    public void setEstat(EstatReserva estat) {
+        this.estat = estat;
+    }
+
+    public Vol getVol() {
+        return vol;
+    }
+
+    public Usuari getUsuari() {
+        return usuari;
+    }
+
+    public double getPreuFinal() {
+        return preuFinal;
     }
 }
