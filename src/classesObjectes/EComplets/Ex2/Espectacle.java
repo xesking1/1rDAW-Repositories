@@ -1,6 +1,6 @@
 package classesObjectes.EComplets.Ex2;
 
-class Espectacle extends classesObjectes.ExComplets.Ex2.Instalacio implements Evacuable, Visitable {
+class Espectacle extends classesObjectes.ExComplets.Ex2.Instalacio implements classesObjectes.EComplets.Ex2.Evacuable, classesObjectes.EComplets.Ex2.Visitable {
     public Espectacle(String nom, String gps, double cost) {
         super(nom, gps, cost);
     }
