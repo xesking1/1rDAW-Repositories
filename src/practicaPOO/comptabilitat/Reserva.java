@@ -26,10 +26,14 @@ public class Reserva implements Cobrament {
 
     @Override
     public String toString() {
+        // Determinem què mostrar per al seient
+        String infoSeient = (this.numSeient > 0) ? String.valueOf(this.numSeient) : "No assignat (Low Cost)";
+
         return "RESERVA [" + this.estat + "]\n" +
-                "  Pasatger: " + this.usuari.getNom() + " (" + this.usuari.getDni() + ")\n" +
+                "  Passatger: " + this.usuari.getNom() + " (" + this.usuari.getDni() + ")\n" +
                 "  Vol: " + this.vol.getOrigen() + " -> " + this.vol.getDesti() + " | Data: " + this.vol.getData() + "\n" +
-                "  Detalls: " + this.maletes + " maletes | Import total: " + this.preuFinal + "€\n" +
+                "  Detalls: " + this.maletes + " maletes | Seient: " + infoSeient + "\n" +
+                "  Import total: " + this.preuFinal + "€\n" +
                 "----------------------------------------------";
     }
 

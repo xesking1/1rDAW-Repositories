@@ -48,7 +48,7 @@ public class GestorIberia implements AccionsGestor {
     public void crearVol() {
         Scanner sc = new Scanner(System.in);
 
-        // 1. Recollida dades
+        // 1. Recollida de dades
         String origen;
         do {
             System.out.print("Origen del vol: ");
@@ -66,6 +66,8 @@ public class GestorIberia implements AccionsGestor {
         int mes = sc.nextInt();
         int any = sc.nextInt();
         LocalDate data = LocalDate.of(any, mes, dia);
+        // He decidit usar un LocalDate enlloc d'un int per major comoditat per formatar-ho
+        // i per a comparar dates
 
         System.out.print("Capacitat màxima del vol: ");
         int capacitat = sc.nextInt();
@@ -111,22 +113,14 @@ public class GestorIberia implements AccionsGestor {
         } else {
             System.out.println("Sistema: Operació cancel·lada. El vol ha estat descartat.\n");
             Vol.restaurarContador(); // Decrementa el contador
-            // El vol es perd si no es fa el .add()
+            // El vol no es guarda a cap lloc i es perd
         }
-    }
-
-    private Vol buscarVolPerCodi(int codi) {
-        for (Vol v : this.llistaVols) {
-            if (v.getCodi() == codi) {
-                return v; // Vol trobat
-            }
-        }
-        return null; // Si no el troba, retorna null
     }
 
     @Override
     public void generadorDades() {
         this.omplirUsuaris(10);
+        System.out.println("\nUsuaris afegits correctament.\n");
         this.omplirVols(8);
         System.out.println(">>> Sistema omplit amb èxit.");
     }
@@ -221,10 +215,9 @@ public class GestorIberia implements AccionsGestor {
                 System.out.println(v.toString());
             } else if (opcio == 2) { // Només els d'avui
                 if (v.getData().equals(avui)) {
-                    System.out.println(v.toString());
+                    System.out.println(v);
                 }
             } else if (opcio == 3) { // Els de la setmana (avui + 7 dies)
-                // Si la data no és abans d'avui I no és després de la setmana que ve
                 if (!v.getData().isBefore(avui) && !v.getData().isAfter(setmanaQueVe)) {
                     System.out.println(v);
                 }
@@ -240,7 +233,7 @@ public class GestorIberia implements AccionsGestor {
     public void realitzarReserva() {
         Scanner sc = new Scanner(System.in);
 
-        // 1. Identificar l'Usuari (per DNI)
+        // 1. Identificar l'Usuari
         System.out.print("Introdueix el DNI de l'usuari (ex: 111A): ");
         String dni = sc.nextLine();
         Usuari usuari = buscarUsuariPerDni(dni);
@@ -250,11 +243,12 @@ public class GestorIberia implements AccionsGestor {
             return;
         }
 
+        // 2. Identificar el Vol
         System.out.println("--- LLista de vols ---");
         for (Vol v : this.llistaVols) {
             System.out.println(v.toString());
         }
-        // 2. Identificar el Vol (per codi)
+
         System.out.print("Introdueix l'ID del vol: ");
         int codi = sc.nextInt();
         Vol vol = buscarVolPerCodi(codi);
@@ -264,36 +258,36 @@ public class GestorIberia implements AccionsGestor {
             return;
         }
 
+        // 3. Comprovar capacitat
         int ocupades = comptarReservesActivesVol(vol.getCodi());
         if (ocupades >= vol.getCapacitatMaxima()) {
-            System.out.println("Error: El vol està COMPLET. No es poden fer més reserves.");
-            return; // Cortamos el proceso aquí
+            System.out.println("Error: El vol està COMPLET.");
+            return;
         }
 
-        // Si arriba aqui, hi ha lloc
         System.out.println("Places disponibles: " + (vol.getCapacitatMaxima() - ocupades));
 
-        // 3. Demanar maletes
+        // 4. Demanar maletes
         System.out.print("Quantes maletes vols portar? ");
         int maletes = sc.nextInt();
-        sc.nextLine(); // Neteja de buffer
+        sc.nextLine(); // Buffer
 
-        int seientTriat = 0; // Valor per defecte si és LowCost
-
+        // 5. Gestió de Seients (si és vol regular)
+        int seientTriat = 0;
         if (vol instanceof VolRegular) {
-            VolRegular vr = (VolRegular) vol; // Casting per accedir als mètodes de VolRegular
+            VolRegular volReg = (VolRegular) vol; // Casting a vol regular
             boolean ocupat = true;
 
             while (ocupat) {
-                System.out.print("Tria un seient (1 - " + vr.getCapacitatMaxima() + "): ");
+                System.out.print("Tria un seient (1 - " + volReg.getCapacitatMaxima() + "): ");
                 seientTriat = sc.nextInt();
-                sc.nextLine(); // Buffer
+                sc.nextLine();
 
-                if (seientTriat > 0 && seientTriat <= vr.getCapacitatMaxima()) {
-                    if (vr.seientLliure(seientTriat)) {
-                        vr.ocuparSeient(seientTriat);
+                if (seientTriat > 0 && seientTriat <= volReg.getCapacitatMaxima()) {
+                    if (volReg.seientLliure(seientTriat)) {
+                        volReg.ocuparSeient(seientTriat); // Reserva temporalment
                         ocupat = false;
-                        System.out.println("Seient " + seientTriat + " reservat.");
+                        System.out.println("Seient " + seientTriat + " seleccionat.");
                     } else {
                         System.out.println("Error: El seient ja està ocupat.");
                     }
@@ -303,24 +297,19 @@ public class GestorIberia implements AccionsGestor {
             }
         }
 
-        // 4. Càlcul de preu (Polimorfisme de Vol + Lògica d'Usuari)
-        // El mètode calcularPreuVol ja està programat a VolRegular i VolLowCost
+        // 6. Càlcul de preu
         double preuFinal = vol.calcularPreuVol(maletes);
-
-        // Si l'usuari és Premium, apliquem el 15% de descompte sobre el total
         if (usuari instanceof UsuariPremium) {
-            System.out.println("Descompte de " + preuFinal * 0.15 + "€ per ser Usuari Premium.");
+            System.out.println("Descompte de " + (preuFinal * 0.15) + "€ (Premium).");
             preuFinal = preuFinal * 0.85;
         }
 
-        // 5. Resum i Confirmació Final
+        // 7. Resum i confirmació
         System.out.println("\n--- RESUM DE LA RESERVA ---");
         System.out.println("Client: " + usuari.getNom());
         System.out.println("Ruta: " + vol.getOrigen() + " -> " + vol.getDesti());
-        System.out.println("Maletes: " + maletes);
-        System.out.println("Estat: " + EstatReserva.CONFIRMADA);
+        System.out.println("Seient: " + (seientTriat > 0 ? seientTriat : "Aleatori (Low Cost)"));
 
-        // Redondeig a 2 decimals per si de cas
         preuFinal = Math.round(preuFinal * 100.0) / 100.0;
         System.out.println("Preu Total: " + preuFinal + "€");
 
@@ -328,36 +317,44 @@ public class GestorIberia implements AccionsGestor {
         String confirmacio = sc.nextLine();
 
         if (confirmacio.equalsIgnoreCase("S")) {
-            // Creem l'objecte reserva
             Reserva novaReserva = new Reserva(usuari, vol, maletes, preuFinal, EstatReserva.CONFIRMADA, seientTriat);
-
-            // ABANS: this.llistaReserves.add(novaReserva);
-            // ARA: Fem servir el mètode d'ajuda per a l'array
             this.afegirReserva(novaReserva);
-
             System.out.println(">>> Reserva realitzada amb èxit!");
         } else {
+            // Si es cancela, s'allibera el seient
+            if (vol instanceof VolRegular && seientTriat > 0) {
+                ((VolRegular) vol).alliberarSeient(seientTriat);
+            }
             System.out.println(">>> Operació cancel·lada.");
         }
     }
 
-    private Usuari buscarUsuariPerDni(String dni) {
-        // Recorrem la llista d'usuaris que ja tens creada
-        for (Usuari u : this.llistaUsuaris) {
-            // Comparem el DNI de l'objecte amb el que ens han passat
-            // Fem servir equalsIgnoreCase per si l'usuari posa la lletra en minúscula
-            if (u.getDni().equalsIgnoreCase(dni)) {
-                return u; // Si el trobem, el retornem immediatament
+    // Mètode auxiliar per comprovar si existeix un vol
+    private Vol buscarVolPerCodi(int codi) {
+        for (Vol v : this.llistaVols) {
+            if (v.getCodi() == codi) {
+                return v; // Vol trobat
             }
         }
-        // Si acaba el bucle i no hem trobat res, retornem null
+        return null; // Si no el troba, retorna null
+    }
+
+    private Usuari buscarUsuariPerDni(String dni) {
+        for (Usuari u : this.llistaUsuaris) {
+            // Compara el paràmetre amb cada DNI
+            if (u.getDni().equalsIgnoreCase(dni)) {
+                return u; // Si el troba, el retorna
+            }
+        }
+        // Si acaba el bucle i no ha trobat res, retorna null
         return null;
     }
 
+    // Mètode auxiliar per tenir en compte el límit de reserves per a un vol
     private int comptarReservesActivesVol(int codiVol) {
         int contador = 0;
         for (Reserva r : this.llistaReserves) {
-            // Compta si el vol coincideix i està confirmada
+            // Compta si el vol coincideix i la reserva està confirmada
             if (r.getVol().getCodi() == codiVol && r.getEstat() == EstatReserva.CONFIRMADA) {
                 contador++;
             }
@@ -368,7 +365,7 @@ public class GestorIberia implements AccionsGestor {
     @Override
     public void mostrarHistorialUsuari() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Introdueix el DNI de l'usuari: ");
+        System.out.print("Introdueix el DNI de l'usuari: ");
         String dni = sc.nextLine();
 
         System.out.println("--- HISTORIAL DE RESERVES PER AL DNI: " + dni + " ---");
@@ -376,7 +373,7 @@ public class GestorIberia implements AccionsGestor {
 
         for (Reserva r : this.llistaReserves) {
             if (r.getUsuari().getDni().equalsIgnoreCase(dni)) {
-                System.out.println(r.toString());
+                System.out.println(r);
                 teReserves = true;
             }
         }
